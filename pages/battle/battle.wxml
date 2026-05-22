@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="battle-arena">
+    <view class="enemy-area">
+      <view class="beast-card enemy" animation="{{ enemyAnim }}">
+        <view class="beast-face">{{ enemyBeast.icon }}</view>
+        <view class="beast-stats">
+          <text class="beast-name">{{ enemyBeast.name }}</text>
+          <text class="beast-lvl">Lv.{{ enemyBeast.level }}</text>
+          <view class="hp-bar-container">
+            <view class="hp-bar-enemy">
+              <view class="hp-fill-enemy" style="width: {{ enemyHpPercent }}%"></view>
+            </view>
+            <text class="hp-text">{{ enemyBeast.currentHp }}/{{ enemyBeast.maxHp }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="battle-info">
+      <view class="vs-text">VS</view>
+      <view class="round-info">回合 {{ currentRound }}</view>
+      <view class="action-log">
+        <text wx:for="{{ battleLog }}" wx:key="index" class="log-item">{{ item }}</text>
+      </view>
+    </view>
+
+    <view class="player-area">
+      <view class="beast-card player" animation="{{ playerAnim }}">
+        <view class="beast-face">{{ playerBeast.icon }}</view>
+        <view class="beast-stats">
+          <text class="beast-name">{{ playerBeast.name }}</text>
+          <text class="beast-lvl">Lv.{{ playerBeast.level }}</text>
+          <view class="hp-bar-container">
+            <view class="hp-bar-player">
+              <view class="hp-fill-player" style="width: {{ playerHpPercent }}%"></view>
+            </view>
+            <text class="hp-text">{{ playerBeast.currentHp }}/{{ playerBeast.maxHp }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="skill-panel">
+    <text class="panel-title">选择技能</text>
+    <view class="skill-grid">
+      <view wx:for="{{ playerSkills }}" wx:key="index" class="skill-item" bindtap="useSkill" data-skill="{{ item }}" animation="{{ skillAnim }}">
+        <text class="skill-icon">{{ getSkillIcon(index) }}</text>
+        <text class="skill-name">{{ item }}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{ battleEnd }}" class="battle-result">
+    <view class="result-content">
+      <text class="result-icon">{{ isWin ? '🏆' : '💀' }}</text>
+      <text class="result-title">{{ isWin ? '对战胜利！' : '对战失败' }}</text>
+      <text class="result-reward" wx:if="{{ isWin }}">获得 {{ expReward }} 经验值</text>
+      <view class="result-actions">
+        <view class="result-btn" bindtap="restartBattle">
+          <text class="btn-text">再来一局</text>
+        </view>
+        <view class="result-btn secondary" bindtap="goBack">
+          <text class="btn-text">返回首页</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

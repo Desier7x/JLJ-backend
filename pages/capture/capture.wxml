@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="location-header">
+    <view class="location-info">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{ currentLocation }}</text>
+    </view>
+    <view class="status-badge {{ isInArea ? 'status-in' : 'status-out' }}">
+      {{ isInArea ? '✓ 可抓捕区域' : '✗ 非抓捕区域' }}
+    </view>
+  </view>
+
+  <view class="scan-area" bindtap="scanForBeast">
+    <view class="scan-circle">
+      <view class="scan-ring"></view>
+      <view class="scan-ring delay-1"></view>
+      <view class="scan-ring delay-2"></view>
+      <view class="scan-center">
+        <text class="scan-icon">🔮</text>
+        <text class="scan-text">{{ scanning ? '扫描中...' : '点击扫描' }}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="nearby-spots">
+    <text class="section-title">📍 附近景点</text>
+    <view class="spot-list">
+      <view wx:for="{{ nearbySpots }}" wx:key="id" class="spot-item" bindtap="selectSpot" data-spot-id="{{ item.id }}">
+        <view class="spot-icon">{{ getSpotIcon(item.id) }}</view>
+        <view class="spot-info">
+          <text class="spot-name">{{ item.name }}</text>
+          <text class="spot-distance">{{ item.distance }}m</text>
+        </view>
+        <view class="spot-status">
+          <text wx:if="{{ item.distance < 50 }}" class="status-close">近</text>
+          <text wx:else class="status-far">远</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{ foundBeast }}" class="beast-modal">
+    <view class="modal-content">
+      <view class="beast-capture-header">
+        <text class="capture-title">发现灵兽！</text>
+      </view>
+      <view class="beast-preview">
+        <view class="preview-icon">{{ foundBeast.icon }}</view>
+        <text class="preview-name">{{ foundBeast.name }}</text>
+        <text class="preview-rarity">{{ getRarityText(foundBeast.rarity) }}</text>
+        <text class="preview-desc">{{ foundBeast.description }}</text>
+      </view>
+      <view class="capture-actions">
+        <view class="capture-btn" bindtap="attemptCapture">
+          <text class="btn-text">🎣 抓捕</text>
+        </view>
+        <view class="cancel-btn" bindtap="closeModal">
+          <text class="btn-text">❌ 离开</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{ captureSuccess }}" class="success-modal">
+    <view class="modal-content success-content">
+      <view class="success-icon">🎉</view>
+      <text class="success-title">抓捕成功！</text>
+      <text class="success-name">{{ capturedBeast.name }} 加入了你的灵兽队伍</text>
+      <view class="success-btn" bindtap="closeSuccessModal">
+        <text class="btn-text">确定</text>
+      </view>
+    </view>
+  </view>
+</view>
