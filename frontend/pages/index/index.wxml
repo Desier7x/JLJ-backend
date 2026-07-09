@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar">{{ userInfo.avatar || '🐉' }}</view>
+      <view class="user-detail">
+        <text class="user-name">{{ userInfo.nickname || '驯兽师' }}</text>
+        <text class="user-level">Lv.{{ userInfo.level || 1 }} 驯兽师</text>
+      </view>
+      <view class="exp-bar">
+        <view class="exp-fill" style="width: {{ expPercent }}%"></view>
+        <text class="exp-text">{{ userInfo.exp || 0 }}/{{ expNeeded }}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="title">🦾 我的灵兽</text>
+      <text wx:if="{{ beasts.length > 3 }}" class="more-link" bindtap="goToProfile">查看全部 ({{ beasts.length }})</text>
+    </view>
+    <view class="beast-list">
+      <view wx:for="{{ displayedBeasts }}" wx:key="uid" class="beast-card" bindtap="selectBeast" data-index="{{ index }}">
+        <view class="beast-icon">{{ item.icon }}</view>
+        <view class="beast-info">
+          <text class="beast-name">{{ item.name }}</text>
+          <text class="beast-level">Lv.{{ item.level }}</text>
+          <view class="hp-bar">
+            <view class="hp-fill" style="width: {{ (item.currentHp / item.maxHp) * 100 }}%"></view>
+          </view>
+        </view>
+        <text class="beast-element" data-element="{{ item.element }}">{{ item.displayElement }}</text>
+      </view>
+    </view>
+    <!-- 缩略列表 -->
+    <view wx:if="{{ extraBeasts.length > 0 }}" class="beast-thumbs">
+      <view wx:for="{{ extraBeasts }}" wx:key="uid" class="beast-thumb" bindtap="selectBeast" data-index="{{ item.originalIndex }}">
+        <view class="thumb-icon">{{ item.icon }}</view>
+        <text class="thumb-level">Lv.{{ item.level }}</text>
+      </view>
+    </view>
+    <view wx:if="{{ beasts.length === 0 }}" class="empty-state">
+      <text class="empty-icon">🐾</text>
+      <text class="empty-text">还没有灵兽，快去抓捕吧！</text>
+    </view>
+  </view>
+
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="goToCapture">
+      <view class="menu-icon capture-icon">🎯</view>
+      <text class="menu-text">灵兽抓捕</text>
+    </view>
+    <view class="menu-item" bindtap="goToBattle">
+      <view class="menu-icon battle-icon">⚔️</view>
+      <text class="menu-text">对战竞技</text>
+    </view>
+    <view class="menu-item" bindtap="goToTreasure">
+      <view class="menu-icon treasure-icon">💎</view>
+      <text class="menu-text">珍宝阁</text>
+    </view>
+    <view class="menu-item" bindtap="goToProfile">
+      <view class="menu-icon profile-icon">👤</view>
+      <text class="menu-text">个人中心</text>
+    </view>
+  </view>
+
+  <view class="tips-card">
+    <text class="tips-title">💡 游戏提示</text>
+    <text class="tips-content">📍 请前往君山岛景区内的景点，才能抓捕灵兽哦！</text>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /jlj
+
+spring:
+  application:
+    name: lingshou-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/lingshou?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ""
+    hikari:
+      # 脚手架阶段：数据库还没配好也允许服务先启动，连库延迟到首次真正用到时
+      initialization-fail-timeout: -1
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 业务配置
+jlj:
+  jwt:
+    # 生产环境务必通过环境变量覆盖：JLJ_JWT_SECRET
+    secret: ${JLJ_JWT_SECRET:dazhihui-lingshou-dev-secret-key-please-change-in-prod-0123456789}
+    # token 有效期（毫秒），默认 7 天
+    expire-millis: 604800000
+  wechat:
+    # 是否启用微信 code2session 换取真实 openid；无 AppID 时置 false，用客户端本地 id 兜底
+    enabled: false
+    app-id: ${JLJ_WECHAT_APPID:}
+    app-secret: ${JLJ_WECHAT_SECRET:}

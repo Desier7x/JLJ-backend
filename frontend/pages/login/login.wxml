@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="login-header">
+    <view class="logo-area">
+      <text class="logo-icon">🐉</text>
+      <text class="logo-title">灵兽传说</text>
+      <text class="logo-subtitle">踏上驯兽师的冒险之旅</text>
+    </view>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <text class="form-label">驯兽师名称</text>
+      <input class="form-input" placeholder="请输入你的名称" value="{{ nickname }}" bindinput="onNicknameInput" />
+    </view>
+
+    <view class="avatar-section">
+      <text class="form-label">选择头像</text>
+      <view class="avatar-grid">
+        <view wx:for="{{ avatarList }}" wx:key="index" 
+              class="avatar-item {{ selectedAvatar === index ? 'selected' : '' }}"
+              bindtap="selectAvatar" data-index="{{ index }}">
+          <text class="avatar-icon">{{ item }}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="agreement">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="agree" checked="{{ agreed }}" color="#667eea"/>
+          <text class="agreement-text">我已阅读并同意</text>
+          <text class="agreement-link" bindtap="showAgreement">《用户协议》</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <view class="login-btn {{ canLogin ? '' : 'disabled' }}" bindtap="handleLogin">
+      <text class="btn-text">{{ loginText }}</text>
+    </view>
+  </view>
+</view>

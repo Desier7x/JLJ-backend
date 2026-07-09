@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/capture/capture",
+    "pages/battle/battle",
+    "pages/beast/beast",
+    "pages/profile/profile",
+    "pages/treasure/treasure",
+    "pages/home/home"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "灵兽传说",
+    "navigationBarBackgroundColor": "#2c3e50",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#3498db",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/capture/capture",
+        "text": "抓捕",
+        "iconPath": "images/tab/capture.png",
+        "selectedIconPath": "images/tab/capture-active.png"
+      },
+      {
+        "pagePath": "pages/battle/battle",
+        "text": "对战",
+        "iconPath": "images/tab/battle.png",
+        "selectedIconPath": "images/tab/battle-active.png"
+      },
+      {
+        "pagePath": "pages/home/home",
+        "text": "家园",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于判断是否在君山岛景区内进行灵兽抓捕"
+    }
+  },
+  "requiredBackgroundModes": ["location"],
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,14 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 日志
+*.log
+
+# 本地配置（如需覆盖 application.yml，用 application-local.yml 并忽略）
+src/main/resources/application-local.yml

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  本地开发用 Maven 配置：不使用公司 Nexus 私服镜像。
+  用途：在连不上公司内网 Nexus 时，直接走本地 ~/.m2 缓存 + Maven 中央仓库。
+  使用方式：mvn -s dev-settings.xml ...
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <localRepository>${user.home}/.m2/repository</localRepository>
+</settings>
