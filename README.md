@@ -1,38 +1,44 @@
-# 灵兽传说 - 微信小程序游戏
+# 灵兽传说 - 前后端分离小游戏
 
 一款基于地理位置的灵兽养成对战游戏，玩家需要前往君山岛景区的各个景点来抓捕灵兽。
+
+项目已从「微信原生小程序 + 云开发」重构为 **前后端分离**：
+
+- 前端：uni-app (Vue3 + Vite + JavaScript)，编译到微信小程序。
+- 后端：Java Spring Boot + MySQL，负责登录鉴权与用户资料。
+- 数据：登录走后端，其余游戏数据（灵兽/货币/家园/对战）暂存本地。
 
 ## 游戏特色
 
 - 📍 **地理位置抓捕**: 只能在君山岛景区内的特定景点抓捕灵兽
-- 🎮 **回合制对战**: 类似Q宠大乐斗的回合制战斗系统
+- 🎮 **回合制对战**: 3v3 车轮战 + 属性羁绊
 - 🐉 **灵兽养成**: 收集并培养各种稀有灵兽
-- ☁️ **云端存储**: 用户数据云端保存，换设备也能继续游戏
 - 📚 **灵兽图鉴**: 收集所有灵兽完成图鉴
 
 ## 项目结构
 
 ```
-.
-├── app.js              # 小程序入口文件（云开发初始化）
-├── app.json            # 小程序配置
-├── app.wxss            # 全局样式
-├── sitemap.json         # 站点地图
-├── project.config.json  # 项目配置（云开发配置）
-├── data/
-│   └── beasts.js       # 灵兽数据和技能系统
-├── utils/
-│   └── cloudDB.js      # 云数据库操作模块
-├── cloudfunctions/      # 云函数目录
-│   ├── login/          # 登录和数据操作云函数
-│   └── beastHandler/   # 灵兽操作云函数
-└── pages/
-    ├── login/          # 登录页面
-    ├── index/          # 游戏首页
-    ├── capture/        # 抓捕页面
-    ├── battle/         # 对战页面
-    ├── beast/          # 灵兽详情/图鉴页面
-    └── profile/        # 个人中心页面
+JLJ/
+├── frontend/           # uni-app 前端（详见 frontend/README.md）
+│   └── src/
+│       ├── App.vue / main.js / pages.json / manifest.json
+│       ├── data/beasts.js       # 灵兽/技能静态数据
+│       ├── stores/game.js       # Pinia 全局状态（替代 globalData）
+│       ├── utils/               # request / api / storage
+│       └── pages/{login,index,capture,battle,home,profile,beast,treasure}
+├── backend/            # Java Spring Boot 后端（详见 backend/README.md）
+└── docs/               # 项目文档
+```
+
+## 快速开始
+
+```bash
+# 后端（登录接口依赖，需 MySQL）
+cd backend && ./run.sh        # 详见 backend/README.md
+
+# 前端
+cd frontend && npm install && npm run dev:mp-weixin
+# 用微信开发者工具打开 frontend/dist/dev/mp-weixin
 ```
 
 ## 功能模块
@@ -72,60 +78,11 @@
 - 成就系统
 - 设置功能（清除数据）
 
-## 云开发配置
+## 数据与存储
 
-### 1. 开通云开发
-1. 登录微信公众平台：https://mp.weixin.qq.com/
-2. 进入「开发」→「开发管理」→「开发设置」
-3. 找到「云开发」选项，点击开通
-4. 获取云环境 ID
-
-### 2. 配置项目
-1. 修改 `project.config.json` 中的云环境 ID：
-```json
-{
-  "cloudfunctionRoot": "cloudfunctions/",
-  ...
-}
-```
-
-2. 修改 `utils/cloudDB.js` 中的云环境 ID：
-```javascript
-wx.cloud.init({
-  env: 'your-cloud-env-id',  // 替换为你的云环境ID
-  traceUser: true,
-})
-```
-
-### 3. 部署云函数
-1. 在微信开发者工具中，右键点击 `cloudfunctions` 文件夹
-2. 选择「上传并部署：云端安装依赖」
-3. 等待部署完成
-
-### 4. 创建数据库集合
-在云开发控制台中创建以下集合：
-- `users` - 用户信息集合
-  - `_openid`: string (用户唯一标识)
-  - `nickname`: string (昵称)
-  - `avatar`: string (头像emoji)
-  - `level`: number (等级)
-  - `exp`: number (经验值)
-  - `beasts`: array (灵兽列表)
-  - `createTime`: date (创建时间)
-  - `updateTime`: date (更新时间)
-
-## 数据存储策略
-
-### 双备份机制
-- **云端优先**: 所有数据优先保存到云数据库
-- **本地备份**: 同时在本地存储，防止网络异常
-- **降级策略**: 云端保存失败时自动降级到本地存储
-- **数据同步**: 应用启动时自动从云端拉取最新数据
-
-### 存储内容
-- 用户信息（昵称、头像、等级、经验值）
-- 灵兽数据（类型、属性、技能、等级）
-- 游戏统计（对战次数、胜利次数）
+- **登录**：调用后端 `POST /jlj/api/auth/login`，返回 `token` + 用户资料，`token` 存本地，后续请求带 `Authorization: Bearer <token>`。
+- **游戏数据**：灵兽、货币、家园、对战统计等暂存本地（`uni.setStorageSync`），键名沿用原小程序（`beastData` / `garden_*` / `meditation_data`），便于后续接入后端。
+- 后端接口、建表、启动方式见 `backend/README.md` 与 `docs/后端脚手架搭建说明.md`。
 
 ## 君山岛景点
 
@@ -147,25 +104,15 @@ wx.cloud.init({
 ## 开发说明
 
 ### 环境要求
-- 微信开发者工具 1.02.1903250 或更高版本
-- 基础库 2.19.0 或更高版本
-- 微信小程序 AppID（需开通云开发）
+- Node.js 18+ / npm
+- 微信开发者工具（AppID：`wx60bbae75ae79062b`）
+- JDK 17 + MySQL（仅登录接口需要，见 `backend/README.md`）
 
 ### 运行步骤
-1. 使用微信开发者工具打开项目
-2. 配置云开发环境
-3. 部署云函数
-4. 创建数据库集合
-5. 编译运行
+1. 启动后端（可选，仅登录需要）：`cd backend && ./run.sh`
+2. 前端安装依赖并编译：`cd frontend && npm install && npm run dev:mp-weixin`
+3. 用微信开发者工具打开 `frontend/dist/dev/mp-weixin`（不是 `frontend/` 本身）
 
 ### 测试说明
-- 抓捕功能需要获取用户位置权限
-- 可以使用开发者工具的「模拟位置」设置君山岛坐标
+- 抓捕页当前使用模拟定位（`getMockLocation`），默认君山岛 - 二妃墓，无需真实定位权限。
 - 君山岛坐标：纬度 29.3375，经度 113.0825
-
-## 注意事项
-
-1. **云环境ID**: 部署前必须配置正确的云环境ID
-2. **权限设置**: 云数据库需要设置合适的访问权限
-3. **网络异常**: 应用已实现降级策略，网络异常时使用本地存储
-4. **数据迁移**: 更换设备后登录相同账号可同步数据

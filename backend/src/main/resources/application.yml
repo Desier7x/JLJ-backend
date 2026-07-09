@@ -8,9 +8,11 @@ spring:
     name: lingshou-server
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/lingshou?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: ""
+    # 生产（微信云托管）通过环境变量覆盖；本地开发用冒号后的默认值。
+    # 云托管：在服务的「环境变量」里配置 MYSQL_URL / MYSQL_USERNAME / MYSQL_PASSWORD。
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/lingshou?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:yx114477}
     hikari:
       # 脚手架阶段：数据库还没配好也允许服务先启动，连库延迟到首次真正用到时
       initialization-fail-timeout: -1

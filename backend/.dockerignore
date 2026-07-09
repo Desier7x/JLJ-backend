@@ -1,0 +1,10 @@
+# 构建镜像时排除无关文件，加快上传与构建。
+# 注意：不要排除 dev-settings.xml，Dockerfile 构建阶段需要它绕开公司 Nexus。
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+*.md
+run.sh
+logs/

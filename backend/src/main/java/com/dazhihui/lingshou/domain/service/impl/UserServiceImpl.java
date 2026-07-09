@@ -105,13 +105,17 @@ public class UserServiceImpl implements UserService {
     /**
      * 解析登录来源得到 openid。
      *
-     * <p>微信登录开启时必须带 code，走 code2session；关闭时用客户端 localId 兜底，
-     * localId 也没有就现生成一个（一次性游客，重登会换新号）。
+     * <p>优先级：微信云托管注入的真实 openid（X-WX-OPENID） > 微信 code2session > 客户端 localId 兜底。
+     * 云托管场景下拿到的就是真实 openid，别人扫码即各自独立账号，无需配 AppSecret。
      *
      * @param cmd 登录入参
      * @return openid
      */
     private String resolveOpenid(LoginCmd cmd) {
+        // 微信云托管 callContainer 自动注入的真实 openid，最可信，优先使用
+        if (StringUtils.hasText(cmd.getWxOpenid())) {
+            return cmd.getWxOpenid();
+        }
         if (Boolean.TRUE.equals(wechatProperties.getEnabled())) {
             if (!StringUtils.hasText(cmd.getCode())) {
                 throw new BizException("缺少微信登录凭证 code");
